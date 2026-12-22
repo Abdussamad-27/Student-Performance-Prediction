@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Prediction</title>
+    <style>
+        :root {
+            --bg-1: #0f172a;
+            --bg-2: #1e293b;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --accent-bg: #eef2ff;
+            --error-bg: #fef2f2;
+            --error-border: #fecaca;
+            --error-text: #b91c1c;
+            --radius: 16px;
+            --shadow: 0 20px 50px rgba(2, 6, 23, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: radial-gradient(circle at top left, #312e81 0%, var(--bg-1) 45%, #020617 100%);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 640px;
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 36px;
+            animation: fadeIn 0.35s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            margin-bottom: 28px;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--primary);
+            background: var(--accent-bg);
+            padding: 6px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            margin: 0 0 6px;
+            font-size: 28px;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 18px;
+        }
+
+        .field label {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .hint {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--muted);
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 120px;
+            gap: 12px;
+            align-items: center;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 11px 14px;
+            font-size: 15px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+        }
+
+        input[type="range"] {
+            accent-color: var(--primary);
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        button[type="submit"] {
+            flex: 1;
+            padding: 13px 18px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+            background: var(--primary);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.08s;
+        }
+
+        button[type="submit"]:hover:not(:disabled) {
+            background: var(--primary-hover);
+        }
+
+        button[type="submit"]:active:not(:disabled) {
+            transform: scale(0.99);
+        }
+
+        button[type="submit"]:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        .btn-secondary {
+            padding: 13px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            background: #f8fafc;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .btn-secondary:hover {
+            background: #f1f5f9;
+            color: var(--text);
+        }
+
+        .alert-error {
+            margin-top: 22px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: var(--error-bg);
+            border: 1px solid var(--error-border);
+            color: var(--error-text);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .results {
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .results h2 {
+            margin: 0 0 14px;
+            font-size: 18px;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .metric-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .metric-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .recommended-box {
+            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+            color: #fff;
+            border-radius: 14px;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .recommended-label {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .recommended-value {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        @media (max-width: 540px) {
+            .container { padding: 24px; }
+            .input-row { grid-template-columns: 1fr; }
+            .metrics { grid-template-columns: 1fr; }
+            .actions { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <div class="header">
+            <span class="badge">ML Predictor</span>
+            <h1>Student Performance Prediction</h1>
+            <p class="subtitle">Enter study habits and academic history to compare model forecasts.</p>
+        </div>
+
+        <form method="POST" id="prediction-form">
+            {% csrf_token %}
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="hours">
+                        <span>Study Hours per Week</span>
+                        <span class="hint">0 – 80 hrs</span>
+                    </label>
+                    <div class="input-row">
+                        <input type="range" id="hours-range" min="0" max="80" step="0.5" value="10">
+                        <input type="number" id="hours" name="hours" min="0" max="168" step="any" required placeholder="e.g. 12">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="attendance">
+                        <span>Attendance Percentage</span>
+                        <span class="hint">0 – 100%</span>
+                    </label>
+                    <div class="input-row">
+                        <input type="range" id="attendance-range" min="0" max="100" step="1" value="85">
+                        <input type="number" id="attendance" name="attendance" min="0" max="100" step="any" required placeholder="e.g. 85">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="previous_scores">
+                        <span>Previous Scores</span>
+                        <span class="hint">0 – 100</span>
+                    </label>
+                    <div class="input-row">
+                        <input type="range" id="scores-range" min="0" max="100" step="1" value="75">
+                        <input type="number" id="previous_scores" name="previous_scores" min="0" max="100" step="any" required placeholder="e.g. 75">
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit" id="submit-btn">Predict Exam Score</button>
+                <button type="button" class="btn-secondary" id="reset-btn">Reset</button>
+            </div>
+        </form>
+
+        {% if error %}
+            <div class="alert-error" role="alert">{{ error }}</div>
+        {% endif %}
+
+        {% if result %}
+            <section class="results" aria-live="polite">
+                <h2>Prediction Results</h2>
+                <div class="metrics">
+                    <div class="metric-card">
+                        <div class="metric-label">Linear Regression</div>
+                        <div class="metric-value">{{ result.linear }}</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Decision Tree</div>
+                        <div class="metric-value">{{ result.tree }}</div>
+                    </div>
+                </div>
+                <div class="recommended-box">
+                    <span class="recommended-label">Recommended Prediction</span>
+                    <span class="recommended-value">{{ result.recommended }}</span>
+                </div>
+            </section>
+        {% endif %}
+    </main>
+
+    <script>
+        (function () {
+            const pairs = [
+                { num: document.getElementById("hours"), range: document.getElementById("hours-range") },
+                { num: document.getElementById("attendance"), range: document.getElementById("attendance-range") },
+                { num: document.getElementById("previous_scores"), range: document.getElementById("scores-range") },
+            ];
+
+            pairs.forEach(({ num, range }) => {
+                if (!num || !range) return;
+
+                range.addEventListener("input", () => {
+                    num.value = range.value;
+                });
+
+                num.addEventListener("input", () => {
+                    const val = parseFloat(num.value);
+                    if (!Number.isNaN(val)) {
+                        const min = parseFloat(range.min);
+                        const max = parseFloat(range.max);
+                        range.value = Math.min(max, Math.max(min, val));
+                    }
+                });
+            });
+
+            const form = document.getElementById("prediction-form");
+            const submitBtn = document.getElementById("submit-btn");
+            const resetBtn = document.getElementById("reset-btn");
+
+            form.addEventListener("submit", () => {
+                submitBtn.disabled = true;
+                submitBtn.textContent = "Predicting...";
+            });
+
+            resetBtn.addEventListener("click", () => {
+                form.reset();
+                pairs.forEach(({ num, range }) => {
+                    if (num && range) {
+                        num.value = "";
+                        range.value = range.min;
+                    }
+                });
+                const results = document.querySelector(".results");
+                if (results) results.style.display = "none";
+            });
+        })();
+    </script>
+</body>
+</html>
