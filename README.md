@@ -69,6 +69,8 @@ Navigate to http://127.0.0.1:8000/ to test the prediction app.
 
 
 📸 Screenshots
+![App Screenshot](Screenshot%202026-12-26%20150631.png)
+![App Screenshot](Screenshot%202026-12-26%20150642.png)
 
 📂 Project Overview
 
