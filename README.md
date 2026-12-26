@@ -37,6 +37,54 @@ A full-stack Machine Learning web application built with **Django** that predict
 ## 🚀 How to Run Locally
 
 1. **Clone the repository**
-   ```bash
+   ```Bash
    git clone [https://github.com/Abdussamad-27/Student-Performance-Prediction.git](https://github.com/Abdussamad-27/Student-Performance-Prediction.git)
    cd Student-Performance-Prediction
+
+2. Create and activate a virtual environment
+  ```Bash
+  python -m venv venv
+  # On Windows
+  venv\Scripts\activate
+  # On macOS/Linux
+  source venv/bin/activate 
+
+  ```
+
+3. Install dependencies
+
+```Bash
+pip install -r requirements.txt
+```
+
+4. Apply migrations (if applicable) and start the server
+
+```Bash
+python manage.py runserver
+```
+
+5.Open in browser
+
+Navigate to http://127.0.0.1:8000/ to test the prediction app.
+
+
+📸 Screenshots
+
+📂 Project Overview
+
+Student-Performance-Prediction/
+├── manage.py
+├── requirements.txt
+├── prediction/          # Django app (views, urls, templates)
+├── models/              # Trained Linear Regression & Decision Tree model files
+└── static/              # CSS & JavaScript styling
+
+👤 Author
+Abdussamad Soudagar
+
+GitHub: @Abdussamad-27
+
+LinkedIn: [Abdussamad Soudagar](https://www.linkedin.com/in/abdussamad-soudagar-4b7588363/)
+
+
+
